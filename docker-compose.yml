@@ -1,0 +1,19 @@
+services:
+
+  postgres-auth:
+    image: postgres:16
+    container_name: postgres-auth
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: Harsh
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - auth-postgres-data:/var/lib/postgresql/data
+
+
+volumes:
+  auth-postgres-data:

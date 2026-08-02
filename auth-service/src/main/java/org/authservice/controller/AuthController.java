@@ -1,6 +1,8 @@
 package org.authservice.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.authservice.dto.LoginRequest;
+import org.authservice.dto.LoginResponse;
 import org.authservice.dto.RegistrationRequest;
 import org.authservice.dto.RegistrationResponse;
 import org.authservice.service.AuthService;
@@ -18,5 +20,11 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public RegistrationResponse register(@RequestBody RegistrationRequest request) {
         return authService.registerUser(request);
+    }
+
+    @PostMapping("/login")
+    @ResponseStatus(HttpStatus.OK)
+    public LoginResponse login(@RequestBody LoginRequest request){
+        return authService.login(request);
     }
 }

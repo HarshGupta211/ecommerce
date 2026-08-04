@@ -7,6 +7,7 @@ import org.authservice.dto.RegistrationRequest;
 import org.authservice.dto.RegistrationResponse;
 import org.authservice.service.AuthService;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -26,5 +27,10 @@ public class AuthController {
     @ResponseStatus(HttpStatus.OK)
     public LoginResponse login(@RequestBody LoginRequest request){
         return authService.login(request);
+    }
+
+    @GetMapping("/userInfo")
+    public Object currentUser(Authentication authentication){
+        return authentication.getPrincipal();
     }
 }
